@@ -1,0 +1,134 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: linear-gradient(to bottom, rgba(5, 8, 16, 0.95), transparent);
+  backdrop-filter: blur(2px);
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo-icon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.logo-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(245, 200, 66, 0.5);
+  border-radius: 50%;
+  animation: spin 6s linear infinite;
+}
+
+.logo-planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: var(--stellar-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--stellar-gold);
+}
+
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--starlight);
+}
+
+/* Nav buttons */
+.nav-links {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 30px;
+  padding: 4px;
+}
+
+.nav-btn {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--starlight-dim);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 20px;
+  border-radius: 26px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  color: var(--starlight);
+}
+
+.nav-btn.active {
+  background: var(--nebula-purple);
+  color: var(--starlight);
+  box-shadow: 0 0 16px rgba(108, 63, 160, 0.5);
+}
+
+/* Stats */
+.nav-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.nav-stat-value {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--stellar-gold);
+}
+
+.nav-stat-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--starlight-dim);
+  text-transform: uppercase;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255,255,255,0.1);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+  .nav-info {
+    display: none;
+  }
+  .nav-btn {
+    font-size: 0.6rem;
+    padding: 6px 14px;
+  }
+}

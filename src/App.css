@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --space-black: #050810;
+  --space-dark: #0a1628;
+  --nebula-purple: #6c3fa0;
+  --nebula-blue: #1a2f6e;
+  --stellar-gold: #f5c842;
+  --starlight: #e8eaf6;
+  --starlight-dim: #8892b0;
+  --glow-purple: rgba(108, 63, 160, 0.5);
+  --glow-gold: rgba(245, 200, 66, 0.4);
+
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--space-black);
+  color: var(--starlight);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── App Container ── */
+.app {
+  position: relative;
+  min-height: 100vh;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.app.loaded {
+  opacity: 1;
+}
+
+/* ── Main Content ── */
+.main-content {
+  position: relative;
+  z-index: 2;
+}
+
+.solar-view {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Hero Text ── */
+.hero-text {
+  position: absolute;
+  top: 120px;
+  left: 60px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--stellar-gold);
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.05em;
+  color: var(--starlight);
+  text-shadow: 0 0 60px rgba(108, 63, 160, 0.4);
+}
+
+.hero-title-accent {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--stellar-gold);
+  text-shadow: 0 0 30px var(--glow-gold);
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  color: var(--starlight-dim);
+  margin-top: 20px;
+  max-width: 240px;
+  line-height: 1.6;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--space-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--nebula-purple);
+  border-radius: 3px;
+}
+
+/* ── Utility ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.3); }
+}
+
+@keyframes orbitalGlow {
+  0%, 100% { box-shadow: 0 0 10px 2px rgba(108, 63, 160, 0.3); }
+  50%       { box-shadow: 0 0 20px 5px rgba(108, 63, 160, 0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-text {
+    top: 100px;
+    left: 20px;
+  }
+  .hero-title {
+    font-size: 2.8rem;
+  }
+}
+
+/* ── Nebula background ── */
+.nebula-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/planets/nebula.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.13;
+  pointer-events: none;
+  /* subtle drift animation */
+  animation: nebulaDrift 120s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaDrift {
+  from { transform: scale(1)   translate(0, 0); }
+  to   { transform: scale(1.06) translate(-1%, -1%); }
+}
